@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "npm run build && node server.js",
     "start": "node server.js",
-    "build": "esbuild src/main.ts --bundle --format=esm --minify --sourcemap --outfile=assets/studio-bundle.js",
-    "lint": "tsc --noEmit && node --check server.js"
+    "build": "node scripts/build.mjs",
+    "lint": "tsc --noEmit && node --check server.js && node --check scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@types/three": "^0.187.0",
