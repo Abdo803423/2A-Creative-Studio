@@ -1,0 +1,2707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2A Creative Studio — Abdelrahman Adel | Video Editor</title>
+<meta name="description" content="Abdelrahman Adel — Professional Video Editor & Founder of 2A Creative Studio. DaVinci Resolve & CapCut specialist crafting high-retention short-form, YouTube, color grading, and motion-driven visual stories.">
+<meta property="og:title" content="2A Creative Studio — Abdelrahman Adel | Video Editor">
+<meta property="og:description" content="Where History Meets Future Innovation. Interactive 3D portfolio of Abdelrahman Adel — Video Editor & Content Creator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060506;
+    --bg-elevated: #0d0a0b;
+    --surface: #141011;
+    --surface-solid: rgba(20, 16, 17, 0.92);
+    --border: rgba(240, 234, 227, 0.11);
+    --border-strong: rgba(240, 234, 227, 0.24);
+    --crimson: #8f1d24;
+    --crimson-bright: #d12c32;
+    --crimson-hover: #e4373d;
+    --gold: #e3a83b;
+    --cyan: #4eb5e6;
+    --text: #f0eae3;
+    --text-dim: #b5aaa2;
+    --text-faint: #7c716a;
+    --display: 'Syne', sans-serif;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+    --arabic: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --container: 1240px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, iframe, svg {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--crimson-bright);
+    color: #fff;
+  }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== OPENING APERTURE CURTAIN ===== */
+  .studio-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: #050405;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .curtain-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .curtain-mark img {
+    height: 30px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .curtain-track {
+    width: 180px;
+    height: 2px;
+    background: rgba(240, 234, 227, 0.14);
+    overflow: hidden;
+  }
+
+  .curtain-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* ===== PERSISTENT 3D WEBGL STAGE & AMBIENT POINTER WASH ===== */
+  .webgl-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+
+  .ambient-wash {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    --mx: 65%;
+    --my: 35%;
+    background:
+      radial-gradient(640px circle at var(--mx) var(--my), rgba(209, 44, 50, 0.12), transparent 60%),
+      radial-gradient(480px circle at calc(100% - var(--mx)) calc(100% - var(--my)), rgba(227, 168, 59, 0.06), transparent 65%);
+  }
+
+  .page-shell {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Custom Studio Reticle Cursor (Desktop Fine Pointer Only) */
+  .studio-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 250;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 200ms var(--ease);
+  }
+
+  .studio-cursor-ring {
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    border: 1px solid rgba(227, 168, 59, 0.55);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 220ms var(--ease), height 220ms var(--ease), margin 220ms var(--ease), border-color 220ms var(--ease), background 220ms var(--ease);
+  }
+
+  .studio-cursor.active .studio-cursor-ring {
+    width: 68px;
+    height: 68px;
+    margin-left: -34px;
+    margin-top: -34px;
+    border-color: var(--crimson-bright);
+    background: rgba(209, 44, 50, 0.18);
+  }
+
+  .studio-cursor-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .studio-cursor {
+      display: none;
+    }
+  }
+
+  /* ===== TOP BAR CONTRACT (3 ZONES, NO BACKDROP-FILTER OVER WEBGL) ===== */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    height: 64px;
+    background: rgba(6, 5, 6, 0.94);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    height: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    height: 22px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .brand-wordmark {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 0;
+    position: relative;
+    transition: color 180ms var(--ease);
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: var(--crimson-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--text);
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--crimson-bright);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .btn-header:hover {
+    background: var(--crimson-hover);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 119;
+    background: #0d0a0b;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px 20px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-drawer.open {
+    display: flex;
+  }
+
+  .mobile-drawer a {
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-drawer a:last-child {
+    border-bottom: none;
+  }
+
+  .scrubber-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .scrubber-fill {
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--crimson), var(--crimson-bright), var(--gold));
+  }
+
+  /* ===== PROXIMITY PERIMETER GLOW HOST (Sarab-inspired) ===== */
+  [data-glow-card] {
+    position: relative;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-alpha: 0;
+  }
+
+  [data-glow-card]::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--glow-x) var(--glow-y), rgba(227, 168, 59, 0.85), rgba(209, 44, 50, 0.55) 45%, transparent 75%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--glow-alpha);
+    pointer-events: none;
+    transition: opacity 160ms linear;
+  }
+
+  [data-tilt] {
+    transform-style: preserve-3d;
+    transition: transform 220ms var(--ease);
+    will-change: transform;
+  }
+
+  [data-magnetic] {
+    transition: transform 220ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+    will-change: transform;
+  }
+
+  /* ===== HERO STAGE (ART-DIRECTED SPATIAL COMPOSITION) ===== */
+  .hero {
+    min-height: 100svh;
+    padding: 112px 0 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-composition {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .meta-sep {
+    color: var(--text-faint);
+  }
+
+  .hero-headline {
+    font-family: var(--display);
+    font-size: clamp(2.15rem, 5vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .hero-headline .serif-accent {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--crimson-bright);
+    letter-spacing: -0.01em;
+    font-size: 1.08em;
+  }
+
+  .hero-kinetic-row {
+    margin-top: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero-cycle {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .hero-arabic {
+    font-family: var(--arabic);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 12px;
+    direction: rtl;
+    text-align: left;
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 54ch;
+  }
+
+  .hero-actions {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--crimson-bright);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover {
+    background: var(--crimson-hover);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 22px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(20, 16, 17, 0.85);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-quiet {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(14, 11, 11, 0.78);
+    white-space: nowrap;
+  }
+
+  .btn-quiet:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  /* Layered Spatial Hero Monitor Stage */
+  .hero-stage-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .director-frame {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: #14090b;
+    box-shadow: 0 34px 90px -24px rgba(0, 0, 0, 0.85);
+  }
+
+  .director-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .director-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 56%, rgba(6, 5, 6, 0.92) 100%);
+    pointer-events: none;
+  }
+
+  .director-caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .director-caption .tc {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--gold);
+  }
+
+  .floating-slate {
+    margin-top: -28px;
+    margin-right: 18px;
+    position: relative;
+    z-index: 3;
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+  }
+
+  .floating-slate img {
+    height: 18px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .floating-slate-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  /* Full-width 4-column Proof Row below Hero Split */
+  .hero-proof-strip {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .proof-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .proof-num {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+  }
+
+  .proof-label {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  /* ===== SECTION STRUCTURE ===== */
+  section {
+    padding: 96px 0;
+  }
+
+  .section-surface {
+    background: rgba(13, 10, 11, 0.9);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .section-title .muted {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  /* Segmented Control */
+  .segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .seg-btn {
+    padding: 8px 14px;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .seg-btn:hover {
+    color: var(--text);
+  }
+
+  .seg-btn.active {
+    background: var(--crimson-bright);
+    color: #fff;
+  }
+
+  /* ===== 01. STUDIO IDENTITY ===== */
+  .banner-stage {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 48px;
+  }
+
+  .banner-media {
+    width: 100%;
+    aspect-ratio: 21 / 8;
+    background: #14090a;
+    overflow: hidden;
+  }
+
+  .banner-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .banner-caption {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .banner-quotes {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .identity-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .manifesto-en {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 22px;
+    max-width: 62ch;
+  }
+
+  .manifesto-en strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .manifesto-ar {
+    font-family: var(--arabic);
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text);
+    direction: rtl;
+    text-align: right;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .manifesto-ar.solo {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .ar-title {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .ethos-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .ethos-row {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 18px;
+    align-items: baseline;
+  }
+
+  .ethos-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .ethos-row h3 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .ethos-row p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  /* ===== 02. PINNED SCROLL-DRIVEN EDITING SUITE (RAW TO WOW) ===== */
+  .craft-stage {
+    padding: 80px 0;
+  }
+
+  .craft-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .craft-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .craft-step {
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: rgba(20, 16, 17, 0.65);
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+  }
+
+  .craft-step.is-active {
+    border-color: var(--crimson-bright);
+    background: var(--surface);
+  }
+
+  .craft-step-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .craft-step h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .craft-step p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .nle-monitor {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
+  }
+
+  .nle-topbar {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+  }
+
+  .nle-badge {
+    color: var(--gold);
+  }
+
+  .grade-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0a0809;
+  }
+
+  .grade-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .grade-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Flat Log raw preview simulation on base layer */
+  .grade-before img {
+    filter: saturate(0.32) contrast(0.76) brightness(1.04) sepia(0.08);
+  }
+
+  /* Rich DaVinci Resolve crimson-gold graded layer clipped dynamically */
+  .grade-after {
+    clip-path: inset(0 42% 0 0);
+  }
+
+  .grade-after img {
+    filter: saturate(1.16) contrast(1.08);
+  }
+
+  .grade-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 58%;
+    width: 2px;
+    background: var(--gold);
+    pointer-events: none;
+  }
+
+  .grade-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #0a0809;
+    border: 1px solid var(--gold);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .grade-range-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+  }
+
+  .grade-labels {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  .nle-mini-timeline {
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .mini-tracks {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mini-track {
+    height: 14px;
+    background: rgba(240, 234, 227, 0.05);
+    border-radius: 2px;
+    display: flex;
+    gap: 4px;
+    padding: 2px;
+  }
+
+  .mini-block {
+    height: 100%;
+    border-radius: 2px;
+    background: rgba(209, 44, 50, 0.55);
+  }
+
+  .mini-block.gold {
+    background: rgba(227, 168, 59, 0.6);
+  }
+
+  .mini-block.cyan {
+    background: rgba(78, 181, 230, 0.55);
+  }
+
+  .craft-playhead {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 0%;
+    width: 2px;
+    background: #fff;
+    pointer-events: none;
+    transition: left 120ms linear;
+  }
+
+  .nle-monitor-footer {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nle-monitor-footer h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .nle-monitor-footer p {
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+
+  /* ===== 03. ASYMMETRIC REEL EXHIBITION ===== */
+  .reel-exhibition {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .reel-piece {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 220ms var(--ease), border-color 220ms var(--ease);
+  }
+
+  .reel-piece.is-filtered-out {
+    display: none;
+  }
+
+  /* Featured Project 01 takes full 12-col split stage */
+  .reel-piece.featured {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+  }
+
+  .reel-piece.secondary {
+    grid-column: span 6;
+  }
+
+  .reel-video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #000;
+  }
+
+  .reel-piece.secondary .reel-video-box {
+    max-height: 540px;
+  }
+
+  .reel-video-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .reel-editorial {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .reel-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .reel-editorial h3 {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .reel-editorial p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 50ch;
+  }
+
+  .reel-specs {
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .reel-card-footer {
+    padding: 18px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .reel-card-footer h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .reel-card-meta {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .btn-cinema {
+    padding: 9px 15px;
+    min-height: 38px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-cinema:hover {
+    border-color: var(--crimson-bright);
+    color: var(--crimson-bright);
+  }
+
+  /* ===== 04. SERVICES — INTERACTIVE DISCIPLINE MATRIX ===== */
+  .services-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .service-index-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .service-item-btn {
+    width: 100%;
+    text-align: left;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    transition: background 180ms var(--ease), padding-left 180ms var(--ease);
+  }
+
+  .service-item-btn:hover {
+    background: rgba(240, 234, 227, 0.03);
+    padding-left: 20px;
+  }
+
+  .service-item-btn.active {
+    background: rgba(209, 44, 50, 0.12);
+    padding-left: 20px;
+  }
+
+  .service-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .service-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .service-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .service-arrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  .service-item-btn.active .service-arrow {
+    color: var(--crimson-bright);
+  }
+
+  .service-spotlight {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 32px;
+    position: sticky;
+    top: 88px;
+  }
+
+  .service-spotlight-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .service-spotlight h3 {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .service-spotlight-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--crimson-bright);
+    margin-bottom: 16px;
+  }
+
+  .service-spotlight p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+
+  .service-spotlight-tools {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ===== 05. INTERACTIVE NLE TIMELINE ===== */
+  .timeline-board {
+    position: relative;
+    border-top: 1px solid var(--border);
+    background: rgba(20, 16, 17, 0.72);
+    border-radius: 6px;
+    padding: 0 20px;
+    border: 1px solid var(--border);
+  }
+
+  .timeline-playhead-bar {
+    position: relative;
+    height: 26px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .timeline-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12%;
+    width: 2px;
+    background: var(--crimson-bright);
+    transition: left 240ms var(--ease);
+    pointer-events: none;
+  }
+
+  .track-row {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-row:last-child {
+    border-bottom: none;
+  }
+
+  .track-head {
+    padding: 20px 16px 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .track-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  .track-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .track-lane {
+    padding: 16px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .clip-btn {
+    padding: 10px 16px;
+    min-height: 40px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease), background 160ms var(--ease);
+  }
+
+  .clip-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .clip-btn.active {
+    background: rgba(209, 44, 50, 0.16);
+    border-color: var(--crimson-bright);
+    color: var(--text);
+  }
+
+  .clip-level {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  .inspector-panel {
+    margin-top: 20px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .inspector-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .inspector-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .inspector-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+    max-width: 66ch;
+  }
+
+  .inspector-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ===== 06. EXPERIENCE & EDUCATION ===== */
+  .credentials-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .cred-card,
+  .edu-subcard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  .cred-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .cred-role {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .cred-org {
+    font-size: 14px;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .cred-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  .cred-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cred-list li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 12px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+  }
+
+  .cred-list li::before {
+    content: "›";
+    color: var(--crimson-bright);
+    font-weight: 700;
+  }
+
+  .edu-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .edu-subcard h3 {
+    font-family: var(--display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .edu-subcard p {
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .edu-meta {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .lang-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .lang-track {
+    height: 4px;
+    background: rgba(240, 234, 227, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .lang-fill {
+    height: 100%;
+    background: var(--crimson-bright);
+  }
+
+  /* ===== 07. CONTACT FINALE ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .contact-lead {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-top: 14px;
+    margin-bottom: 28px;
+    max-width: 48ch;
+  }
+
+  .contact-channels {
+    border-top: 1px solid var(--border);
+  }
+
+  .channel-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+    transition: color 160ms var(--ease);
+  }
+
+  .channel-row:hover {
+    color: var(--gold);
+  }
+
+  .channel-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .brief-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .brief-form h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .field-group textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .form-status {
+    font-size: 13px;
+    color: var(--gold);
+    min-height: 20px;
+  }
+
+  /* ===== CINEMA SCREENING ROOM MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: rgba(4, 3, 4, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-dim);
+  }
+
+  .modal-close:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .modal-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 68vh;
+    background: #000;
+  }
+
+  .modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .modal-footer {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    background: rgba(6, 5, 6, 0.94);
+    padding: 28px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+  }
+
+  .footer-brand img {
+    height: 18px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-tc {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  /* ===== RESPONSIVE BREAKPOINTS (1440 -> 1280 -> 768 -> 390) ===== */
+  @media (max-width: 1024px) {
+    .hero-composition,
+    .identity-split,
+    .craft-grid,
+    .services-layout,
+    .credentials-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .hero-stage-stack {
+      align-items: flex-start;
+    }
+
+    .director-frame {
+      max-width: 360px;
+    }
+
+    .reel-piece.featured {
+      grid-template-columns: 1fr;
+    }
+
+    .reel-piece.featured .reel-video-box {
+      max-height: 520px;
+    }
+
+    .service-spotlight {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 0 16px;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      font-size: 18px;
+    }
+
+    .btn-header {
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    .hero {
+      padding: 94px 0 56px;
+    }
+
+    section {
+      padding: 68px 0;
+    }
+
+    .hero-proof-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reel-piece.secondary {
+      grid-column: span 12;
+    }
+
+    .track-row {
+      grid-template-columns: 1fr;
+    }
+
+    .track-head {
+      padding: 16px 0 6px;
+    }
+
+    .banner-media {
+      aspect-ratio: 16 / 7;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .brand-logo {
+      height: 18px;
+    }
+
+    .brand-wordmark {
+      font-size: 16.5px;
+    }
+
+    .ethos-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .cred-card,
+    .edu-subcard,
+    .brief-form,
+    .service-spotlight,
+    .reel-editorial {
+      padding: 20px;
+    }
+
+    .cred-period {
+      text-align: left;
+    }
+
+    .floating-slate {
+      margin-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .studio-curtain,
+    .studio-cursor {
+      display: none !important;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- OPENING APERTURE CURTAIN -->
+  <div class="studio-curtain" id="studioCurtain" aria-hidden="true">
+    <div class="curtain-mark">
+      <img src="./public/assets/aistudio/2A_LOGO_Black_ea235b52.png" alt="">
+      <span>2A Creative Studio</span>
+    </div>
+    <div class="curtain-track">
+      <div class="curtain-bar"></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE 3D WEBGL ENVIRONMENT -->
+  <div class="webgl-stage" id="webglStage" aria-hidden="true"></div>
+  <div class="ambient-wash" id="ambientWash" aria-hidden="true"></div>
+
+  <!-- CUSTOM CINEMA CURSOR -->
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true">
+    <div class="studio-cursor-ring">
+      <span class="studio-cursor-label" id="studioCursorLabel"></span>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <!-- TOP BAR (3-ZONE CONTRACT) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-mark">
+          <img class="brand-logo" src="./public/assets/aistudio/2A_LOGO_Black_ea235b52.png" alt="2A Creative Studio logo" referrerpolicy="no-referrer">
+          <span class="brand-wordmark">2A Creative Studio</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#identity">Identity</a>
+          <a href="#craftStage">The Cut</a>
+          <a href="#work">Selected Work</a>
+          <a href="#services">Services</a>
+          <a href="#skills">Timeline</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn-header" data-magnetic>Book an Edit</a>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="scrubber-rail" aria-hidden="true">
+        <div class="scrubber-fill" id="scrubFill"></div>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#identity">Identity</a>
+      <a href="#craftStage">The Cut</a>
+      <a href="#work">Selected Work</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Timeline</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <!-- HERO STAGE -->
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-composition">
+            <div>
+              <div class="hero-meta-row">
+                <span>Abdelrahman Adel</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Video Editor &amp; Content Creator</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span>Fayoum, Egypt</span>
+              </div>
+
+              <h1 class="hero-headline">
+                Where History Meets <span class="serif-accent">Future Innovation</span>
+              </h1>
+
+              <div class="hero-kinetic-row">
+                <span class="hero-cycle" id="heroCyclePhrase">Built for retention.</span>
+              </div>
+
+              <p class="hero-arabic" lang="ar" dir="rtl">حيث يلتقي عُظم التاريخ بابتكار المستقبل</p>
+
+              <p class="hero-lead">
+                Turning raw footage into short and long-form visual stories built to hold attention — cut, color graded, and sound-designed frame by frame in DaVinci Resolve and CapCut.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#work" class="btn-primary" data-magnetic data-cursor="REEL">Explore Selected Work</a>
+                <a href="./public/assets/aistudio/2A_Creative_Studio____________________________________________________________________________________________._61f16587.pdf" download="2A_Creative_Studio_Identity.pdf" class="btn-secondary" data-magnetic>Studio Identity PDF</a>
+                <button type="button" class="btn-quiet" id="motionToggleBtn" aria-pressed="false">Motion: Active</button>
+              </div>
+            </div>
+
+            <div class="hero-stage-stack">
+              <div class="director-frame" data-tilt="7" data-glow-card data-cursor="3D">
+                <img
+                  src="./public/assets/aistudio/__________________11__e6afcf32.png"
+                  alt="Abdelrahman Adel — 2A Creative Studio Pharaonic and digital engineering fusion portrait"
+                  referrerpolicy="no-referrer"
+                >
+                <div class="director-scrim" aria-hidden="true"></div>
+                <div class="director-caption">
+                  <span>Abdelrahman Adel</span>
+                  <span class="tc tabular">DaVinci Resolve · CapCut</span>
+                </div>
+              </div>
+              <div class="floating-slate" data-tilt="4">
+                <img src="./public/assets/aistudio/2A_LOGO_Black_ea235b52.png" alt="2A logo" referrerpolicy="no-referrer">
+                <span class="floating-slate-text">“From raw to wow.”</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-proof-strip tabular" data-stagger-group>
+            <div class="proof-cell" data-stagger-item>
+              <span class="proof-num" data-count="1" data-suffix="+ Year">1+ Year</span>
+              <span class="proof-label">Freelance editorial &amp; post-production</span>
+            </div>
+            <div class="proof-cell" data-stagger-item>
+              <span class="proof-num" data-count="2" data-suffix=" Core NLEs">2 Core NLEs</span>
+              <span class="proof-label">DaVinci Resolve &amp; CapCut pipelines</span>
+            </div>
+            <div class="proof-cell" data-stagger-item>
+              <span class="proof-num" data-count="3" data-suffix="rd Year">3rd Year</span>
+              <span class="proof-label">Computers &amp; Communications Engineering</span>
+            </div>
+            <div class="proof-cell" data-stagger-item>
+              <span class="proof-num" data-count="9" data-suffix=" Services">9 Services</span>
+              <span class="proof-label">Cutting, grading, motion &amp; sound design</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. STUDIO IDENTITY & MANIFESTO -->
+      <section class="section-surface" id="identity">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">01 · Studio Identity &amp; Philosophy</div>
+              <h2 class="section-title">Creativity In <span class="muted">Every Frame</span></h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Manifesto language">
+              <button type="button" class="seg-btn active" data-lang="bilingual">Bilingual</button>
+              <button type="button" class="seg-btn" data-lang="en">English</button>
+              <button type="button" class="seg-btn" data-lang="ar">العربية</button>
+            </div>
+          </div>
+
+          <div class="banner-stage" data-shutter data-tilt="3" data-glow-card>
+            <div class="banner-media">
+              <img
+                src="./public/assets/aistudio/Gemini_Generated_Image_7xitzd7xitzd7xit_ed74dbd1.png"
+                alt="2A Creative Studio banner featuring Abdelrahman Adel, DaVinci Resolve, and CapCut"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              >
+            </div>
+            <div class="banner-caption">
+              <span class="banner-quotes">“From raw to wow.” · “Creativity in every frame.”</span>
+              <span class="tabular" style="font-family: var(--mono); font-size: 12px;">2A Creative Studio · Fayoum, Egypt</span>
+            </div>
+          </div>
+
+          <div class="identity-split" data-stagger-group>
+            <div data-stagger-item>
+              <div class="manifesto-en" id="manifestoEn">
+                <p style="margin-bottom: 16px;">
+                  At <strong>2A Creative Studio</strong>, we deliver integrated creative solutions in visual effects and digital production — uniting the precision of <strong>digital engineering</strong>, the aesthetics of <strong>cinema</strong>, and modern AI workflows to create visual stories that leave a lasting mark.
+                </p>
+                <p>
+                  Alongside post-production, I am a third-year <strong>Computers and Communications Engineering</strong> student at Fayoum University. That systems mindset shapes every cut: breaking raw footage down into tight story beats, invisible transitions, atmospheric color grading, and balanced sound design.
+                </p>
+              </div>
+
+              <div class="manifesto-ar" id="manifestoAr" lang="ar" dir="rtl">
+                <span class="ar-title">من نحن؟ — 2A Creative Studio</span>
+                <p style="margin-bottom: 12px;">
+                  نحن في 2A Creative Studio نقدم حلولاً إبداعية متكاملة في صناعة المؤثرات البصرية، والحلول الرقمية الاستثنائية.
+                </p>
+                <p>
+                  نُدمج بين دقة الهندسة الرقمية، وجماليات الفن السينمائي، وتقنيات الذكاء الاصطناعي المتطورة لنقدم لعملائنا تجارب بصرية تحكي قصصهم، وتترك أثراً دائماً في أذهان جمهورهم.
+                </p>
+              </div>
+            </div>
+
+            <div class="ethos-list" data-stagger-item>
+              <div class="ethos-row">
+                <span class="ethos-index">01 · Systems</span>
+                <div>
+                  <h3>Engineering Discipline</h3>
+                  <p>Structured project ingest, reliable timelines, and consistent deadline execution alongside engineering studies.</p>
+                </div>
+              </div>
+              <div class="ethos-row">
+                <span class="ethos-index">02 · Story</span>
+                <div>
+                  <h3>Frame-Accurate Narratives</h3>
+                  <p>Turning raw footage into clear visual sequences designed to hold attention across every shot.</p>
+                </div>
+              </div>
+              <div class="ethos-row">
+                <span class="ethos-index">03 · Direction</span>
+                <div>
+                  <h3>Fast Style Adaptation</h3>
+                  <p>Seamless collaboration with creative directors — iterating rapidly on layout, typography, color, and rhythm.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. PINNED SCROLL-DRIVEN "RAW TO WOW" EDITING STAGE -->
+      <section class="craft-stage" id="craftStage">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">02 · Interactive Post-Production Suite</div>
+              <h2 class="section-title">From Raw <span class="muted">To Wow</span></h2>
+            </div>
+            <span style="font-size: 13.5px; color: var(--text-dim);">Scroll or drag the comparison wipe inside the NLE monitor</span>
+          </div>
+
+          <div class="craft-grid">
+            <div class="craft-steps">
+              <button type="button" class="craft-step is-active" data-craft-step="0">
+                <div class="craft-step-code">01 · 00:00:04:12</div>
+                <h3>Raw Ingest &amp; Story Structure</h3>
+                <p>Trimming dead air, isolating peak moments, and locking the narrative arc before visual polish begins.</p>
+              </button>
+              <button type="button" class="craft-step" data-craft-step="1">
+                <div class="craft-step-code">02 · 00:00:18:06</div>
+                <h3>Rhythmic Pacing &amp; Motion Layering</h3>
+                <p>Frame-accurate J/L cuts, kinetic callouts, and B-roll transitions built for retention past the opening hook.</p>
+              </button>
+              <button type="button" class="craft-step" data-craft-step="2">
+                <div class="craft-step-code">03 · 00:00:42:19</div>
+                <h3>DaVinci Color Grade &amp; Fairlight Mix</h3>
+                <p>Node-based crimson-gold contrast grading paired with clean vocal leveling and tactile sound design.</p>
+              </button>
+            </div>
+
+            <div class="nle-monitor" data-glow-card>
+              <div class="nle-topbar">
+                <span id="craftMonitorCode" class="tabular">Phase 01 · 00:00:04:12</span>
+                <span id="craftMonitorBadge" class="nle-badge">LOG / RAW INGEST</span>
+              </div>
+
+              <div class="grade-viewport" data-cursor="DRAG">
+                <div class="grade-layer grade-before">
+                  <img src="./public/assets/aistudio/Gemini_Generated_Image_7xitzd7xitzd7xit_ed74dbd1.png" alt="Flat raw log footage state" referrerpolicy="no-referrer">
+                </div>
+                <div class="grade-layer grade-after" id="gradeWipeAfter">
+                  <img src="./public/assets/aistudio/Gemini_Generated_Image_7xitzd7xitzd7xit_ed74dbd1.png" alt="2A DaVinci Resolve color-graded state" referrerpolicy="no-referrer">
+                </div>
+                <div class="grade-handle" id="gradeWipeHandle">
+                  <span class="grade-knob">GRADE WIPE</span>
+                </div>
+                <input
+                  type="range"
+                  min="4"
+                  max="96"
+                  value="58"
+                  id="gradeWipeRange"
+                  class="grade-range-input"
+                  aria-label="Compare flat log footage and final DaVinci Resolve color grade"
+                >
+                <div class="grade-labels">
+                  <span>2A STUDIO GRADE</span>
+                  <span>RAW / LOG</span>
+                </div>
+              </div>
+
+              <div class="nle-mini-timeline">
+                <div class="mini-tracks">
+                  <div class="mini-track">
+                    <div class="mini-block" style="width: 24%;"></div>
+                    <div class="mini-block" style="width: 34%;"></div>
+                    <div class="mini-block" style="width: 28%;"></div>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-block gold" style="width: 18%; margin-left: 12%;"></div>
+                    <div class="mini-block gold" style="width: 42%;"></div>
+                  </div>
+                  <div class="mini-track">
+                    <div class="mini-block cyan" style="width: 82%; margin-left: 6%;"></div>
+                  </div>
+                  <div class="craft-playhead" id="craftPlayhead"></div>
+                </div>
+              </div>
+
+              <div class="nle-monitor-footer">
+                <h4 id="craftMonitorTitle">Raw Ingest &amp; Narrative Structure</h4>
+                <p id="craftMonitorDesc">Every edit begins with systems-level organization: selecting the strongest takes, trimming dead air, and locking the narrative arc before polish begins.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. ASYMMETRIC REEL EXHIBITION -->
+      <section class="section-surface" id="work">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">03 · Selected Work</div>
+              <h2 class="section-title">The <span class="muted">Reel</span></h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Filter reel cuts">
+              <button type="button" class="seg-btn active" data-filter="all">All Cuts</button>
+              <button type="button" class="seg-btn" data-filter="pacing">High-Retention</button>
+              <button type="button" class="seg-btn" data-filter="grade">Color &amp; Motion</button>
+            </div>
+          </div>
+
+          <div class="reel-exhibition">
+            <!-- FEATURED DIRECTOR'S CUT (12-COL ASYMMETRIC SHOWCASE) -->
+            <article class="reel-piece featured" data-category="pacing" data-glow-card data-shutter>
+              <div class="reel-video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/37IoxLreKYQ"
+                  title="Project 01 — Featured Short Form Edit"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="reel-editorial">
+                <div>
+                  <div class="reel-kicker">Featured Cut · Project 01 · Short Form</div>
+                  <h3>High-Retention Vertical Storytelling</h3>
+                  <p>
+                    Engineered to hook viewers immediately and hold momentum through rhythmic cuts, kinetic text placement, and layered sound cues. Crafted across DaVinci Resolve and CapCut to balance crisp pacing with visual mood.
+                  </p>
+                  <div class="reel-specs tabular">
+                    <span>Format: 9:16 Vertical</span>
+                    <span>Tools: DaVinci Resolve · CapCut</span>
+                    <span>Focus: Pacing &amp; Sound Design</span>
+                  </div>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    class="btn-primary"
+                    data-magnetic
+                    data-cursor="PLAY"
+                    data-video="https://www.youtube.com/embed/37IoxLreKYQ?autoplay=1"
+                    data-title="Project 01 — Short Form"
+                    data-notes="Edited in DaVinci Resolve & CapCut · High-retention opening hook, kinetic typography, and sound design."
+                  >
+                    Open in Screening Room
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECONDARY EXHIBITION PIECE 02 -->
+            <article class="reel-piece secondary" data-category="grade" data-glow-card data-tilt="4">
+              <div class="reel-video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/lqlot1CKR08"
+                  title="Project 02 — Short Form Edit"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="reel-card-footer">
+                <div>
+                  <h3>Project 02</h3>
+                  <div class="reel-card-meta">Short Form · Color &amp; Motion</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn-cinema"
+                  data-cursor="PLAY"
+                  data-video="https://www.youtube.com/embed/lqlot1CKR08?autoplay=1"
+                  data-title="Project 02 — Short Form"
+                  data-notes="DaVinci Resolve node grading paired with rhythmic transitions and clear voice-over mix."
+                >
+                  Screening Room
+                </button>
+              </div>
+            </article>
+
+            <!-- SECONDARY EXHIBITION PIECE 03 -->
+            <article class="reel-piece secondary" data-category="pacing" data-glow-card data-tilt="4">
+              <div class="reel-video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/eDUD0N72jnM"
+                  title="Project 03 — Short Form Edit"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <div class="reel-card-footer">
+                <div>
+                  <h3>Project 03</h3>
+                  <div class="reel-card-meta">Short Form · Brand Narrative</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn-cinema"
+                  data-cursor="PLAY"
+                  data-video="https://www.youtube.com/embed/eDUD0N72jnM?autoplay=1"
+                  data-title="Project 03 — Short Form"
+                  data-notes="Tailored for Instagram Reels & TikTok — clean visual flow mapping, B-roll rhythm, and crisp sound hits."
+                >
+                  Screening Room
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. SERVICES — INTERACTIVE DISCIPLINE MATRIX -->
+      <section id="services">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">04 · Core Capabilities</div>
+              <h2 class="section-title">Editing <span class="muted">Services</span></h2>
+            </div>
+            <span style="font-size: 13.5px; color: var(--text-dim);">Select any discipline to inspect deliverables</span>
+          </div>
+
+          <div class="services-layout">
+            <div class="service-index-list">
+              <button type="button" class="service-item-btn active" data-service="editing">
+                <span class="service-left"><span class="service-num tabular">01</span><span class="service-name">Professional Video Editing</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="youtube">
+                <span class="service-left"><span class="service-num tabular">02</span><span class="service-name">YouTube Video Editing</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="shortform">
+                <span class="service-left"><span class="service-num tabular">03</span><span class="service-name">Short-Form Content</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="social">
+                <span class="service-left"><span class="service-num tabular">04</span><span class="service-name">Social Media Videos</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="motion">
+                <span class="service-left"><span class="service-num tabular">05</span><span class="service-name">Motion Graphics</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="cinematic">
+                <span class="service-left"><span class="service-num tabular">06</span><span class="service-name">Cinematic Editing</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="grading">
+                <span class="service-left"><span class="service-num tabular">07</span><span class="service-name">Color Grading</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="sound">
+                <span class="service-left"><span class="service-num tabular">08</span><span class="service-name">Sound Design</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+              <button type="button" class="service-item-btn" data-service="story">
+                <span class="service-left"><span class="service-num tabular">09</span><span class="service-name">Visual Storytelling</span></span>
+                <span class="service-arrow">→</span>
+              </button>
+            </div>
+
+            <div class="service-spotlight" data-glow-card>
+              <div class="service-spotlight-kicker tabular" id="svcDetailIndex">Service 01</div>
+              <h3 id="svcDetailTitle">Professional Video Editing</h3>
+              <div class="service-spotlight-sub" id="svcDetailSubtitle">Structured assembly from raw ingest to final master</div>
+              <p id="svcDetailDesc">
+                Complete editorial assembly turning raw multi-camera shoots, voice-overs, and B-roll libraries into cohesive stories aligned with your brand direction.
+              </p>
+              <div class="service-spotlight-tools" id="svcDetailTools">DaVinci Resolve · CapCut · Frame-Accurate Pacing</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. ON THE TIMELINE — REAL TOOLS & SKILLS -->
+      <section class="section-surface" id="skills">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">05 · Skillset &amp; NLE Architecture</div>
+              <h2 class="section-title">On The <span class="muted">Timeline</span></h2>
+            </div>
+            <span style="font-size: 13.5px; color: var(--text-dim);">Click any clip block to scrub the inspector</span>
+          </div>
+
+          <div class="timeline-board" data-glow-card>
+            <div class="timeline-playhead-bar tabular">
+              <span>00:00:00:00</span>
+              <span>00:00:15:00</span>
+              <span>00:00:30:00</span>
+              <span>00:00:45:00</span>
+              <span>00:01:00:00</span>
+              <div class="timeline-playhead" id="timelinePlayhead"></div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-head">
+                <span class="track-code">V2</span>
+                <span class="track-name">Software</span>
+              </div>
+              <div class="track-lane">
+                <button type="button" class="clip-btn active" data-clip="resolve">
+                  <span>DaVinci Resolve</span>
+                  <span class="clip-level">Advanced</span>
+                </button>
+                <button type="button" class="clip-btn" data-clip="capcut">
+                  <span>CapCut</span>
+                  <span class="clip-level">Advanced</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-head">
+                <span class="track-code">V1</span>
+                <span class="track-name">Post-Production</span>
+              </div>
+              <div class="track-lane">
+                <button type="button" class="clip-btn" data-clip="color">Color Correction &amp; Grading</button>
+                <button type="button" class="clip-btn" data-clip="motion">Motion Graphics</button>
+                <button type="button" class="clip-btn" data-clip="pacing">High-Retention Pacing</button>
+                <button type="button" class="clip-btn" data-clip="multistyle">Multi-Style Editing</button>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-head">
+                <span class="track-code">A1</span>
+                <span class="track-name">Audio</span>
+              </div>
+              <div class="track-lane">
+                <button type="button" class="clip-btn" data-clip="mixing">Audio Mixing</button>
+                <button type="button" class="clip-btn" data-clip="sfx">Sound Design</button>
+              </div>
+            </div>
+
+            <div class="track-row">
+              <div class="track-head">
+                <span class="track-code">FX</span>
+                <span class="track-name">Strategy</span>
+              </div>
+              <div class="track-lane">
+                <button type="button" class="clip-btn" data-clip="algo">Algorithm Optimization</button>
+                <button type="button" class="clip-btn" data-clip="thumb">Thumbnail Ideation</button>
+                <button type="button" class="clip-btn" data-clip="flow">Content Flow Mapping</button>
+                <button type="button" class="clip-btn" data-clip="brand">Brand Alignment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-panel">
+            <div>
+              <div class="inspector-kicker" id="inspTrack">Track V2 · Software</div>
+              <h3 class="inspector-title" id="inspTitle">DaVinci Resolve</h3>
+              <p class="inspector-desc" id="inspDesc">
+                Primary finishing environment for node-based color grading, precision timeline cutting, Fusion motion graphics, and Fairlight audio mastering across short and long-form deliverables.
+              </p>
+            </div>
+            <div class="inspector-meta tabular" id="inspMeta">4K Master · 9:16 &amp; 16:9 Pipelines</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. EXPERIENCE & EDUCATION -->
+      <section id="experience">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">06 · Experience &amp; Credentials</div>
+              <h2 class="section-title">Clip <span class="muted">History</span></h2>
+            </div>
+          </div>
+
+          <div class="credentials-grid" data-stagger-group>
+            <div class="cred-card" data-stagger-item data-glow-card>
+              <div class="cred-top">
+                <div>
+                  <h3 class="cred-role">Freelance Video Editor</h3>
+                  <div class="cred-org">2A Creative Studio · instagram.com/2a_creative_studio</div>
+                </div>
+                <div class="cred-period tabular">
+                  <div>Remote / Freelance</div>
+                  <div style="color: var(--gold); margin-top: 2px;">Ongoing</div>
+                </div>
+              </div>
+              <ul class="cred-list">
+                <li>Spearheaded video editing and post-production workflows for digital campaigns, lifting brand engagement and viewer retention.</li>
+                <li>Executed color grading, precise audio sync, and advanced visual cuts in DaVinci Resolve and CapCut to match distinct aesthetic guidelines.</li>
+                <li>Re-engineered raw footage into short and long-form stories tailored for Instagram Reels, TikTok, and YouTube.</li>
+                <li>Collaborated closely with creative directors, iterating on layout, typography, and pacing based on audience insight.</li>
+              </ul>
+            </div>
+
+            <div class="edu-stack" data-stagger-item>
+              <div class="edu-subcard" data-glow-card>
+                <h3>B.Sc. Computers &amp; Communications Engineering</h3>
+                <p>Faculty of Engineering, Fayoum University</p>
+                <div class="edu-meta tabular">Current · 3rd Year Student</div>
+              </div>
+
+              <div class="edu-subcard" data-glow-card>
+                <h3>Languages</h3>
+                <div class="lang-list tabular">
+                  <div>
+                    <div class="lang-row"><span>Arabic</span><span>Native</span></div>
+                    <div class="lang-track"><div class="lang-fill" style="width: 100%;"></div></div>
+                  </div>
+                  <div>
+                    <div class="lang-row"><span>English</span><span>Very Good</span></div>
+                    <div class="lang-track"><div class="lang-fill" style="width: 82%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. FINAL SCENE — CONTACT -->
+      <section class="section-surface" id="contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div>
+              <div class="section-kicker">07 · Closing Scene</div>
+              <h2 class="section-title">Let's Cut Something <span class="muted">Great</span></h2>
+              <p class="contact-lead">
+                Have raw footage ready for a sharp narrative, rhythmic pacing, and studio-grade color? Reach out directly or send a prepared project brief.
+              </p>
+
+              <div class="contact-channels">
+                <button type="button" class="channel-row" id="copyEmailBtn">
+                  <span>adlabdo888@gmail.com</span>
+                  <span class="channel-label" id="copyEmailLabel">Copy Email</span>
+                </button>
+                <a class="channel-row" href="tel:+201011274897">
+                  <span class="tabular">+20 101 127 4897</span>
+                  <span class="channel-label">Phone / WhatsApp</span>
+                </a>
+                <a class="channel-row" href="https://instagram.com/2a_creative_studio/" target="_blank" rel="noopener noreferrer">
+                  <span>@2a_creative_studio</span>
+                  <span class="channel-label">Instagram</span>
+                </a>
+                <a class="channel-row" href="https://linkedin.com/in/abdelrahman-adel-182102344" target="_blank" rel="noopener noreferrer">
+                  <span>Abdelrahman Adel</span>
+                  <span class="channel-label">LinkedIn</span>
+                </a>
+              </div>
+            </div>
+
+            <form class="brief-form" id="briefForm" data-glow-card>
+              <h3>Start a Project Brief</h3>
+              <div class="field-group">
+                <label for="clientName">Your Name</label>
+                <input id="clientName" name="clientName" type="text" placeholder="Name or brand" required>
+              </div>
+              <div class="field-group">
+                <label for="projectFormat">Project Type</label>
+                <select id="projectFormat" name="projectFormat">
+                  <option value="Short-Form (Reels / TikTok / Shorts)">Short-Form (Reels / TikTok / Shorts)</option>
+                  <option value="YouTube Long-Form Edit">YouTube Long-Form Edit</option>
+                  <option value="Cinematic Edit & Color Grading">Cinematic Edit &amp; Color Grading</option>
+                  <option value="Motion Graphics & Sound Design">Motion Graphics &amp; Sound Design</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="projectNotes">Footage &amp; Direction</label>
+                <textarea id="projectNotes" name="projectNotes" placeholder="Share footage details, pacing references, and target deadline..." required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" data-magnetic>Send Brief via Email</button>
+                <a href="mailto:adlabdo888@gmail.com" class="btn-secondary">Direct Email</a>
+              </div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./public/assets/aistudio/2A_LOGO_Black_ea235b52.png" alt="2A logo" referrerpolicy="no-referrer">
+          <span>© 2026 2A Creative Studio · Abdelrahman Adel Metoly</span>
+        </div>
+        <div class="footer-right">
+          <span>Fayoum, Egypt</span>
+          <span class="footer-tc tabular" id="scrubTime">00:00:00:00</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CINEMA SCREENING ROOM MODAL -->
+  <div class="modal-backdrop" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Screening Room</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close screening room">✕</button>
+      </div>
+      <div class="modal-video">
+        <iframe
+          id="modalIframe"
+          src=""
+          title="Cinema Preview"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="modal-footer" id="modalNotes"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/studio-bundle.js"></script>
+</body>
+</html>
