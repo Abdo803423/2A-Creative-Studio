@@ -18,7 +18,7 @@ async function runBuild() {
   const commonEsbuild = {
     entryPoints: [path.join(rootDir, 'src', 'main.ts')],
     bundle: true,
-    format: 'esm',
+    format: 'iife',
     minify: true,
     sourcemap: true,
     target: ['es2020'],
@@ -41,7 +41,10 @@ async function runBuild() {
   const srcPublicAssets = path.join(rootDir, 'public', 'assets');
   const distPublicAssets = path.join(distDir, 'public', 'assets');
   if (fs.existsSync(srcPublicAssets)) {
-    fs.cpSync(srcPublicAssets, distPublicAssets, { recursive: true });
+    fs.cpSync(srcPublicAssets, distPublicAssets, {
+      recursive: true,
+      filter: (src) => path.basename(src) !== 'image_c22be04c.png',
+    });
   }
 
   console.log('Build complete: ./assets/studio-bundle.js and ./dist/ ready for Vercel & GitHub Pages.');

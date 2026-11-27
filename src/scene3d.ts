@@ -95,50 +95,58 @@ function createFrameTexture(label: string, accentHex: string, tc: string, maxAni
 }
 
 export function initStudioScene(container: HTMLElement): StudioSceneController {
-  const isSoftwareGl = detectSoftwareGl();
+  const noopController: StudioSceneController = {
+    setScrollProgress: () => {},
+    setPointer: () => {},
+    setPaused: () => {},
+    dispose: () => {},
+  };
 
-  let renderer: THREE.WebGLRenderer;
+  const isSoftwareGl = detectSoftwareGl();
+  let renderer: THREE.WebGLRenderer | null = null;
+  const disposables: Array<{ dispose: () => void }> = [];
+
   try {
     renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
       alpha: true,
       powerPreference: 'high-performance',
     });
-  } catch {
-    return {
-      setScrollProgress: () => {},
-      setPointer: () => {},
-      setPaused: () => {},
-      dispose: () => {},
-    };
-  }
 
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = !isSoftwareGl;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+    const activeRenderer = renderer;
+    activeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    activeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    activeRenderer.toneMappingExposure = 1.18;
+    activeRenderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    activeRenderer.shadowMap.enabled = !isSoftwareGl;
+    activeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    activeRenderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
 
-  renderer.domElement.style.width = '100%';
-  renderer.domElement.style.height = '100%';
-  renderer.domElement.style.display = 'block';
-  container.appendChild(renderer.domElement);
+    activeRenderer.domElement.style.width = '100%';
+    activeRenderer.domElement.style.height = '100%';
+    activeRenderer.domElement.style.display = 'block';
+    container.appendChild(activeRenderer.domElement);
 
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x060506, 0.045);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x060506, 0.042);
 
-  const width = container.clientWidth || window.innerWidth;
-  const height = container.clientHeight || window.innerHeight;
-  const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-  camera.position.set(0, 0.2, 8.8);
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    camera.position.set(0, 0.15, 8.4);
 
-  // Mandatory Studio Environment Reflections (RoomEnvironment)
-  const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = envTex;
-  pmremGenerator.dispose();
+    // Mandatory Studio Environment Reflections (RoomEnvironment)
+    try {
+      const pmremGenerator = new THREE.PMREMGenerator(activeRenderer);
+      const roomEnv = new RoomEnvironment();
+      const envTex = pmremGenerator.fromScene(roomEnv, 0.04).texture;
+      scene.environment = envTex;
+      disposables.push(envTex);
+      roomEnv.dispose();
+      pmremGenerator.dispose();
+    } catch {
+      // Proceed with direct studio lights if PMREM fails on restricted WebGL drivers
+    }
 
   // Warm/Cool 3-Point Studio Lighting Rig
   const hemiLight = new THREE.HemisphereLight(0x6fb7dc, 0x26090b, 0.85);
@@ -228,7 +236,6 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   const lensAssembly = new THREE.Group();
   rigGroup.add(lensAssembly);
 
-  const disposables: Array<{ dispose: () => void }> = [];
   const track = <T extends { dispose: () => void }>(item: T): T => {
     disposables.push(item);
     return item;
@@ -239,7 +246,6 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   track(crimsonRingMat);
   track(irisBladeMat);
   track(opticalGlassMat);
-  track(envTex);
 
   // 1. Primary Silhouette: Turned Cinema Barrel (LatheGeometry)
   const barrelProfile = [
@@ -360,7 +366,7 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   irisMesh.computeBoundingSphere();
 
   // 8. Orbiting Anamorphic Timeline Frame Plates (3 spatial glass-framed monitors)
-  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const maxAniso = activeRenderer.capabilities.getMaxAnisotropy();
   const frameConfigs = [
     { label: 'TIMELINE // V2', accent: '#d12c32', tc: '00:00:14:08', pos: new THREE.Vector3(-2.65, 1.35, -1.4), rot: new THREE.Euler(0.12, 0.45, -0.06) },
     { label: 'COLOR // RESOLVE', accent: '#e3a83b', tc: '00:01:02:19', pos: new THREE.Vector3(2.85, -1.2, -1.2), rot: new THREE.Euler(-0.1, -0.48, 0.05) },
@@ -429,7 +435,7 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   scene.add(motesMesh);
 
   if (!isSoftwareGl) {
-    renderer.compile(scene, camera);
+    activeRenderer.compile(scene, camera);
   }
 
   // Interactive & Scroll State
@@ -446,14 +452,15 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   let elapsed = 0;
 
   function afterDraw(cb: () => void): void {
-    const gl = renderer.getContext() as WebGL2RenderingContext;
+    const gl = activeRenderer.getContext() as WebGL2RenderingContext;
     if (typeof gl.fenceSync === 'function') {
       const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
+      let polls = 0;
       const poll = () => {
         if (disposed) return;
         const state = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;
-        if (state === gl.UNSIGNALED) {
+        if (state === gl.UNSIGNALED && polls++ < 25) {
           frameId = window.setTimeout(poll, 6);
         } else {
           if (sync) gl.deleteSync(sync);
@@ -482,7 +489,7 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
 
     // Choreographed Scroll Camera & Rig Trajectory across 4 Chapters
     const isNarrow = (container.clientWidth || window.innerWidth) < 960;
-    const baseHeroX = isNarrow ? 0 : 1.75;
+    const baseHeroX = isNarrow ? 0 : 0.72;
 
     // Interpolate X/Y/Z smoothly across scrollProgress
     const p = smoothScroll;
@@ -550,7 +557,7 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
     _lookTarget.set(smoothPtrX * 0.15, smoothPtrY * 0.12, 0);
     camera.lookAt(_lookTarget);
 
-    renderer.render(scene, camera);
+    activeRenderer.render(scene, camera);
 
     if (isSoftwareGl) {
       afterDraw(() => stepFrame(performance.now()));
@@ -565,8 +572,8 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
     const h = container.clientHeight || window.innerHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    activeRenderer.setSize(w, h);
+    activeRenderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   }
 
   function handleContextLost(e: Event): void {
@@ -583,11 +590,11 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
   }
 
   window.addEventListener('resize', handleResize, { passive: true });
-  renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
-  renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
+  activeRenderer.domElement.addEventListener('webglcontextlost', handleContextLost);
+  activeRenderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
   if (isSoftwareGl) {
-    renderer.render(scene, camera);
+    activeRenderer.render(scene, camera);
     afterDraw(() => stepFrame(performance.now()));
   } else {
     frameId = requestAnimationFrame(stepFrame);
@@ -609,11 +616,29 @@ export function initStudioScene(container: HTMLElement): StudioSceneController {
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       window.removeEventListener('resize', handleResize);
-      renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
-      renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
+      activeRenderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
+      activeRenderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
       disposables.forEach((d) => d.dispose());
-      renderer.dispose();
-      renderer.domElement.remove();
+      activeRenderer.dispose();
+      activeRenderer.domElement.remove();
     },
   };
+  } catch {
+    disposables.forEach((d) => {
+      try {
+        d.dispose();
+      } catch {
+        // ignore cleanup failure
+      }
+    });
+    if (renderer) {
+      try {
+        renderer.dispose();
+        renderer.domElement.remove();
+      } catch {
+        // ignore cleanup failure
+      }
+    }
+    return noopController;
+  }
 }

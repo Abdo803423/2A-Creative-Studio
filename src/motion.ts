@@ -75,25 +75,28 @@ export function initMotionEngine(
 
   // ===== 1. LENIS SMOOTH SCROLL =====
   function setupLenis(): void {
-    if (lenis) return;
-    if (paused) return;
+    if (lenis || paused) return;
 
-    lenis = new Lenis({
-      duration: 1.15,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    try {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
 
-    lenis.on('scroll', (e: { scroll: number }) => {
-      ScrollTrigger.update();
-      updateScrollMetrics(e.scroll);
-    });
+      lenis.on('scroll', (e: { scroll: number }) => {
+        ScrollTrigger.update();
+        updateScrollMetrics(e.scroll);
+      });
 
-    rafTickerCallback = (time: number) => {
-      lenis?.raf(time * 1000);
-    };
-    gsap.ticker.add(rafTickerCallback);
-    gsap.ticker.lagSmoothing(0);
+      rafTickerCallback = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(rafTickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    } catch {
+      lenis = null;
+    }
   }
 
   function teardownLenis(): void {
@@ -116,29 +119,33 @@ export function initMotionEngine(
   setupLenis();
   updateScrollMetrics(window.scrollY || 0);
 
-  // ===== 2. CINEMA OPENING CURTAIN =====
-  const curtain = document.getElementById('studioCurtain');
-  if (curtain) {
-    if (paused) {
-      curtain.style.display = 'none';
-    } else {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          curtain.style.display = 'none';
-        },
-      });
-      tl.fromTo(
-        '.curtain-mark',
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }
-      )
-        .to('.curtain-bar', { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, '-=0.1')
-        .to(curtain, {
-          clipPath: 'inset(0 0 100% 0)',
-          duration: 0.55,
-          ease: 'power4.inOut',
-        });
-    }
+  // ===== 2. NON-BLOCKING HERO ENTRANCE (CONTENT ALWAYS VISIBLE) =====
+  if (!paused) {
+    gsap.from('.hero-meta-row, .hero-headline, .hero-kinetic-row, .hero-arabic, .hero-lead, .hero-actions', {
+      y: 18,
+      opacity: 0,
+      duration: 0.65,
+      stagger: 0.06,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+    gsap.from('.hero-stage-stack', {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      delay: 0.12,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
+    gsap.from('.hero-proof-strip [data-stagger-item]', {
+      y: 16,
+      opacity: 0,
+      duration: 0.55,
+      stagger: 0.06,
+      delay: 0.2,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+    });
   }
 
   // ===== 3. KINETIC HERO PHRASE CYCLER (Sarab-inspired, zero CLS) =====
@@ -375,41 +382,46 @@ export function initMotionEngine(
   const ctx = gsap.context(() => {
     if (paused) return;
 
-    // Shutter Clip-Path Reveals
+    // Shutter Clip-Path Reveals (immediateRender: false so elements never stay hidden)
     gsap.utils.toArray<HTMLElement>('[data-shutter]').forEach((el) => {
       gsap.fromTo(
         el,
-        { clipPath: 'inset(10% 0 10% 0 round 8px)', opacity: 0.25 },
+        { clipPath: 'inset(8% 0 8% 0 round 8px)', opacity: 0.35 },
         {
           clipPath: 'inset(0% 0 0% 0 round 8px)',
           opacity: 1,
-          duration: 0.9,
+          duration: 0.85,
           ease: 'power3.out',
+          immediateRender: false,
+          clearProps: 'clipPath,opacity',
           scrollTrigger: {
             trigger: el,
-            start: 'top 84%',
+            start: 'top 88%',
             once: true,
           },
         }
       );
     });
 
-    // Editorial Staggered Section Entrances
+    // Editorial Staggered Section Entrances (below hero proof strip)
     gsap.utils.toArray<HTMLElement>('[data-stagger-group]').forEach((group) => {
+      if (group.classList.contains('hero-proof-strip')) return;
       const items = group.querySelectorAll('[data-stagger-item]');
       if (!items.length) return;
       gsap.fromTo(
         items,
-        { y: 26, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 0.65,
           stagger: 0.08,
           ease: 'power3.out',
+          immediateRender: false,
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 85%',
+            start: 'top 88%',
             once: true,
           },
         }
@@ -423,19 +435,27 @@ export function initMotionEngine(
       const counter = { val: 0 };
       gsap.to(counter, {
         val: target,
-        duration: 0.9,
+        duration: 0.85,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: numEl,
-          start: 'top 92%',
+          start: 'top 95%',
           once: true,
         },
         onUpdate: () => {
           numEl.textContent = `${Math.round(counter.val)}${suffix}`;
         },
+        onComplete: () => {
+          numEl.textContent = `${target}${suffix}`;
+        },
       });
     });
   });
+
+  const onWindowLoad = (): void => {
+    ScrollTrigger.refresh();
+  };
+  window.addEventListener('load', onWindowLoad, { once: true });
 
   function setPausedState(nextPaused: boolean): void {
     paused = nextPaused;
@@ -476,6 +496,7 @@ export function initMotionEngine(
       window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', reserveCycleHeight);
+      window.removeEventListener('load', onWindowLoad);
       desktopPinQuery.removeEventListener('change', initCraftTrigger);
       glowObserver?.disconnect();
       craftScrollTrigger?.kill();

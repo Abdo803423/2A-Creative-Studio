@@ -1,5 +1,5 @@
-import { initStudioScene } from './scene3d';
-import { initMotionEngine } from './motion';
+import { initStudioScene, type StudioSceneController } from './scene3d';
+import { initMotionEngine, type MotionController } from './motion';
 
 interface ClipDetail {
   track: string;
@@ -195,15 +195,22 @@ const CRAFT_PHASES = [
 ];
 
 function bootstrap(): void {
+  const noopScene: StudioSceneController = {
+    setScrollProgress: () => {},
+    setPointer: () => {},
+    setPaused: () => {},
+    dispose: () => {},
+  };
+
   const canvasHost = document.getElementById('webglStage');
-  const scene3d = canvasHost
-    ? initStudioScene(canvasHost)
-    : {
-        setScrollProgress: () => {},
-        setPointer: () => {},
-        setPaused: () => {},
-        dispose: () => {},
-      };
+  let scene3d: StudioSceneController = noopScene;
+  if (canvasHost) {
+    try {
+      scene3d = initStudioScene(canvasHost);
+    } catch {
+      scene3d = noopScene;
+    }
+  }
 
   // Craft Monitor DOM refs
   const wipeClip = document.getElementById('gradeWipeAfter');
@@ -228,16 +235,39 @@ function bootstrap(): void {
     }
   }
 
-  const motion = initMotionEngine(scene3d, (phaseIdx) => {
-    const phase = CRAFT_PHASES[phaseIdx] || CRAFT_PHASES[0];
-    if (craftCode) craftCode.textContent = phase.code;
-    if (craftTitle) craftTitle.textContent = phase.title;
-    if (craftDesc) craftDesc.textContent = phase.desc;
-    if (craftBadge) craftBadge.textContent = phase.gradeLabel;
-    if (!manualWipeOverride) {
-      setGradeWipe(phase.wipePct);
-    }
-  });
+  const noopMotion: MotionController = {
+    scrollTo: (target: string | HTMLElement) => {
+      const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+      el?.scrollIntoView({ behavior: 'smooth' });
+    },
+    setPaused: () => {},
+    isPaused: () => false,
+    setCraftPhase: (phaseIdx: number) => {
+      const phase = CRAFT_PHASES[phaseIdx] || CRAFT_PHASES[0];
+      if (craftCode) craftCode.textContent = phase.code;
+      if (craftTitle) craftTitle.textContent = phase.title;
+      if (craftDesc) craftDesc.textContent = phase.desc;
+      if (craftBadge) craftBadge.textContent = phase.gradeLabel;
+      if (!manualWipeOverride) setGradeWipe(phase.wipePct);
+    },
+    dispose: () => {},
+  };
+
+  let motion: MotionController = noopMotion;
+  try {
+    motion = initMotionEngine(scene3d, (phaseIdx) => {
+      const phase = CRAFT_PHASES[phaseIdx] || CRAFT_PHASES[0];
+      if (craftCode) craftCode.textContent = phase.code;
+      if (craftTitle) craftTitle.textContent = phase.title;
+      if (craftDesc) craftDesc.textContent = phase.desc;
+      if (craftBadge) craftBadge.textContent = phase.gradeLabel;
+      if (!manualWipeOverride) {
+        setGradeWipe(phase.wipePct);
+      }
+    });
+  } catch {
+    motion = noopMotion;
+  }
 
   // Manual Before/After Grade Wipe Slider
   if (wipeRange) {
